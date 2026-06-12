@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Estudiantes y Asistencia</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- QR -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Sistema Académico</span>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active" data-section="dashboard">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </li>
+
+            <li data-section="estudiantes">
+                <i class="fa-solid fa-user-graduate"></i>
+                Estudiantes
+            </li>
+
+            <li data-section="asistencias">
+                <i class="fa-solid fa-calendar-check"></i>
+                Asistencias
+            </li>
+
+            <li data-section="backup">
+                <i class="fa-solid fa-database"></i>
+                Backup
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <h1 id="tituloPagina">
+                Dashboard General
+            </h1>
+
+            <div class="topbar-actions">
+
+                <button id="btnNuevoEstudiante" class="btn btn-primary">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Nuevo Estudiante
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+
+            <div class="cards">
+
+                <div class="card">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <h3>Total Estudiantes</h3>
+                        <span id="totalEstudiantes">0</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-user-check"></i>
+                    <div>
+                        <h3>Activos</h3>
+                        <span id="estudiantesActivos">0</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <div>
+                        <h3>Total Asistencias</h3>
+                        <span id="totalAsistencias">0</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h3>Asistencias Hoy</h3>
+                        <span id="asistenciasHoy">0</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <h2>Última Asistencia Registrada</h2>
+
+                    <div id="ultimaAsistencia">
+                        No existen registros.
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Resumen del Sistema</h2>
+
+                    <ul class="summary">
+
+                        <li>
+                            Estudiantes Registrados:
+                            <strong id="resumenEstudiantes">0</strong>
+                        </li>
+
+                        <li>
+                            Asistencias Registradas:
+                            <strong id="resumenAsistencias">0</strong>
+                        </li>
+
+                        <li>
+                            Estudiantes Activos:
+                            <strong id="resumenActivos">0</strong>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Estudiantes -->
+        <section id="estudiantes" class="section">
+
+            <div class="section-header">
+
+                <h2>
+                    Gestión de Estudiantes
+                </h2>
+
+                <div class="acciones">
+
+                    <input
+                        type="text"
+                        id="buscarEstudiante"
+                        placeholder="Buscar estudiante..."
+                    >
+
+                    <button
+                        class="btn btn-success"
+                        id="btnAgregarEstudiante">
+                        <i class="fa-solid fa-plus"></i>
+                        Agregar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table id="tablaEstudiantes">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>DNI</th>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>Sexo</th>
+                            <th>Carrera</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tbodyEstudiantes">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Asistencias -->
+        <section id="asistencias" class="section">
+
+            <div class="section-header">
+
+                <h2>
+                    Control de Asistencia
+                </h2>
+
+                <div class="acciones">
+
+                    <button
+                        class="btn btn-success"
+                        id="btnRegistrarAsistencia">
+
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        Registrar Manual
+
+                    </button>
+
+                    <button
+                        class="btn btn-primary"
+                        id="btnEscanearQR">
+
+                        <i class="fa-solid fa-qrcode"></i>
+                        Escanear QR
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="reader"></div>
+
+            <div class="table-container">
+
+                <table id="tablaAsistencias">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>DNI</th>
+                            <th>Nombre</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tbodyAsistencias">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Backup -->
+        <section id="backup" class="section">
+
+            <div class="section-header">
+
+                <h2>
+                    Gestión de Respaldo
+                </h2>
+
+            </div>
+
+            <div class="backup-container">
+
+                <div class="backup-card">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    <h3>Exportar Datos</h3>
+
+                    <p>
+                        Descarga un archivo JSON con toda la información.
+                    </p>
+
+                    <button
+                        class="btn btn-primary"
+                        id="btnExportar">
+
+                        Exportar Backup
+
+                    </button>
+
+                </div>
+
+                <div class="backup-card">
+
+                    <i class="fa-solid fa-upload"></i>
+
+                    <h3>Importar Datos</h3>
+
+                    <p>
+                        Restaura información desde un respaldo.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="archivoBackup"
+                        accept=".json"
+                        hidden
+                    >
+
+                    <button
+                        class="btn btn-success"
+                        id="btnImportar">
+
+                        Importar Backup
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden">
+
+        <div class="spinner"></div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
